@@ -1,5 +1,5 @@
 /* ==========================================================
-   landing-page-solar-system.js
+   landing-page-electricmotors.js
    - Scroll reveal (replays on scroll up/down)
    - Optional: adjust initial hash scroll for fixed header
    - Optional: smooth scroll for [data-scroll-to] anchors
@@ -7,8 +7,8 @@
 
 /* ===== CONFIG ===== */
 const SOLAR = {
-  revealSelector: '.reveal-solar-system',
-  inViewClass: 'in-view-solar-system',
+  revealSelector: '.reveal-electricmotors',
+  inViewClass: 'in-view-electricmotors',
   headerSelector: '.header',
   anchorSelector: '[data-scroll-to]'
 };
@@ -80,18 +80,18 @@ function smoothScrollTo(targetSelector) {
    Logos pager (dots) + continuous marquee coexist (robust)
    ========================================================== */
 (function initLogosPager() {
-  const wrap = document.querySelector('.logos-wrap-solar-system');
-  const track = document.getElementById('logos-track-solar-system');
-  const dotsWrap = document.getElementById('dots-solar-system');
+  const wrap = document.querySelector('.logos-wrap-electricmotors');
+  const track = document.getElementById('logos-track-electricmotors');
+  const dotsWrap = document.getElementById('dots-electricmotors');
   if (!wrap || !track || !dotsWrap) return;
 
-  const dots = Array.from(dotsWrap.querySelectorAll('.dot-solar-system'));
+  const dots = Array.from(dotsWrap.querySelectorAll('.dot-electricmotors'));
   const RESUME_DELAY = 3500; // ms after click before continuous scroll resumes
   let resumeTimer = null;
 
   // set active dot helper
   function setActiveDot(idx) {
-    dots.forEach((d, i) => d.classList.toggle('is-active-solar-system', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('is-active-electricmotors', i === idx));
   }
   setActiveDot(0);
 
@@ -100,7 +100,7 @@ function smoothScrollTo(targetSelector) {
 
   // Fully disable CSS animation and let us control transform
   function enterManualMode() {
-    track.classList.add('manual-solar-system');
+    track.classList.add('manual-electricmotors');
     track.style.animationPlayState = 'paused';
   }
 
@@ -108,7 +108,7 @@ function smoothScrollTo(targetSelector) {
   function resumeContinuous() {
     // remove manual transform + class and restart animation cleanly
     track.style.transform = '';
-    track.classList.remove('manual-solar-system');
+    track.classList.remove('manual-electricmotors');
 
     // Restart the CSS animation reliably (toggle to 'none' then back)
     const prevAnim = getComputedStyle(track).animation;
@@ -146,8 +146,8 @@ function smoothScrollTo(targetSelector) {
 
   // Maintain the same page on resize while paused
   const ro = new ResizeObserver(() => {
-    const active = dots.findIndex(el => el.classList.contains('is-active-solar-system'));
-    if (active > -1 && track.classList.contains('manual-solar-system')) {
+    const active = dots.findIndex(el => el.classList.contains('is-active-electricmotors'));
+    if (active > -1 && track.classList.contains('manual-electricmotors')) {
       track.style.transform = `translateX(${-active * pageWidth()}px)`;
     }
   });
@@ -155,12 +155,12 @@ function smoothScrollTo(targetSelector) {
 
   // Also pause marquee on hover (optional, keeps prior UX)
   wrap.addEventListener('mouseenter', () => {
-    if (!track.classList.contains('manual-solar-system')) {
+    if (!track.classList.contains('manual-electricmotors')) {
       track.style.animationPlayState = 'paused';
     }
   });
   wrap.addEventListener('mouseleave', () => {
-    if (!track.classList.contains('manual-solar-system')) {
+    if (!track.classList.contains('manual-electricmotors')) {
       track.style.animationPlayState = 'running';
     }
   });
@@ -171,7 +171,7 @@ function smoothScrollTo(targetSelector) {
    Count-up animation for Impact stats
    ========================================================== */
 (function initImpactCounters() {
-  const items = document.querySelectorAll('.stat-value-solar-system-impact');
+  const items = document.querySelectorAll('.stat-value-electricmotors-impact');
   if (!items.length) return;
 
   function countTo(el) {
@@ -220,12 +220,12 @@ function smoothScrollTo(targetSelector) {
    Solutions: "View All Solutions" toggle
    ========================================================== */
 (function initSolutionsToggle() {
-  const grid = document.getElementById('solutions-grid-solar-system-solution');
-  const btn = document.getElementById('solutions-toggle-btn-solar-system-solution');
+  const grid = document.getElementById('solutions-grid-electricmotors-solution');
+  const btn = document.getElementById('solutions-toggle-btn-electricmotors-solution');
   if (!grid || !btn) return;
 
   function setState(expanded) {
-    grid.classList.toggle('is-collapsed-solar-system-solution', !expanded);
+    grid.classList.toggle('is-collapsed-electricmotors-solution', !expanded);
     btn.setAttribute('aria-expanded', String(expanded));
     btn.textContent = expanded ? 'View Fewer' : 'View All Solutions';
 
@@ -287,9 +287,9 @@ function smoothScrollTo(targetSelector) {
    Projects carousel: arrows scroll by one full "page"
    ========================================================== */
 (function initProjectsCarousel() {
-  const viewport = document.getElementById('projects-viewport-solar-system-projects');
-  const prevBtn = document.querySelector('.prev-solar-system-projects');
-  const nextBtn = document.querySelector('.next-solar-system-projects');
+  const viewport = document.getElementById('projects-viewport-electricmotors-projects');
+  const prevBtn = document.querySelector('.prev-electricmotors-projects');
+  const nextBtn = document.querySelector('.next-electricmotors-projects');
   if (!viewport || !prevBtn || !nextBtn) return;
 
   function updateButtons() {
@@ -326,11 +326,11 @@ function smoothScrollTo(targetSelector) {
    Types tabs: click/keyboard + hash support
    ========================================================== */
 (function initSolarTypes() {
-  const tabs = Array.from(document.querySelectorAll('.tab-btn-solar-system-types'));
+  const tabs = Array.from(document.querySelectorAll('.tab-btn-electricmotors-types'));
   const panels = {
-    'on-grid': document.getElementById('panel-on-grid-solar-system-types'),
-    'off-grid': document.getElementById('panel-off-grid-solar-system-types'),
-    'hybrid': document.getElementById('panel-hybrid-solar-system-types')
+    'on-grid': document.getElementById('panel-on-grid-electricmotors-types'),
+    'off-grid': document.getElementById('panel-off-grid-electricmotors-types'),
+    'hybrid': document.getElementById('panel-hybrid-electricmotors-types')
   };
   if (!tabs.length) return;
 
@@ -338,7 +338,7 @@ function smoothScrollTo(targetSelector) {
     // tabs
     tabs.forEach(btn => {
       const isActive = btn.dataset.type === type;
-      btn.classList.toggle('is-active-solar-system-types', isActive);
+      btn.classList.toggle('is-active-electricmotors-types', isActive);
       btn.setAttribute('aria-selected', String(isActive));
       // tabindex for roving focus
       btn.setAttribute('tabindex', isActive ? '0' : '-1');
@@ -347,7 +347,7 @@ function smoothScrollTo(targetSelector) {
     Object.entries(panels).forEach(([key, el]) => {
       const show = key === type;
       if (!el) return;
-      el.classList.toggle('is-active-solar-system-types', show);
+      el.classList.toggle('is-active-electricmotors-types', show);
       el.hidden = !show;
       if (show) {
         // restart small fade-in animation
@@ -360,8 +360,8 @@ function smoothScrollTo(targetSelector) {
   tabs.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.type)));
 
   // Keyboard: left/right arrows
-  document.querySelector('.tabs-solar-system-types')?.addEventListener('keydown', (e) => {
-    const idx = tabs.findIndex(b => b.classList.contains('is-active-solar-system-types'));
+  document.querySelector('.tabs-electricmotors-types')?.addEventListener('keydown', (e) => {
+    const idx = tabs.findIndex(b => b.classList.contains('is-active-electricmotors-types'));
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       const dir = e.key === 'ArrowRight' ? 1 : -1;
@@ -383,23 +383,23 @@ function smoothScrollTo(targetSelector) {
   fromHash();
 })();
 /* ==========================================================
-   Scoped tabs for all .section-types-solar-system-types
+   Scoped tabs for all .section-types-electricmotors-types
    (no global getElementById; supports multiple instances)
    ========================================================== */
 (function initAllSolarTypeTabs() {
-  document.querySelectorAll('.section-types-solar-system-types').forEach(section => {
-    const tabsWrap = section.querySelector('.tabs-solar-system-types');
+  document.querySelectorAll('.section-types-electricmotors-types').forEach(section => {
+    const tabsWrap = section.querySelector('.tabs-electricmotors-types');
     if (!tabsWrap) return;
 
-    const tabs = Array.from(section.querySelectorAll('.tab-btn-solar-system-types'));
-    const panels = Array.from(section.querySelectorAll('.panel-solar-system-types'));
+    const tabs = Array.from(section.querySelectorAll('.tab-btn-electricmotors-types'));
+    const panels = Array.from(section.querySelectorAll('.panel-electricmotors-types'));
     if (!tabs.length || !panels.length) return;
 
     function activate(btn) {
       // Tabs state
       tabs.forEach(t => {
         const isActive = t === btn;
-        t.classList.toggle('is-active-solar-system-types', isActive);
+        t.classList.toggle('is-active-electricmotors-types', isActive);
         t.setAttribute('aria-selected', String(isActive));
         t.setAttribute('tabindex', isActive ? '0' : '-1');
       });
@@ -409,7 +409,7 @@ function smoothScrollTo(targetSelector) {
       panels.forEach(p => {
         const show = p.id === targetId;
         p.hidden = !show;
-        p.classList.toggle('is-active-solar-system-types', show);
+        p.classList.toggle('is-active-electricmotors-types', show);
         if (show) { p.style.animation = 'none'; p.offsetHeight; p.style.animation = ''; }
       });
     }
@@ -421,7 +421,7 @@ function smoothScrollTo(targetSelector) {
     tabsWrap.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      const current = tabs.findIndex(t => t.classList.contains('is-active-solar-system-types'));
+      const current = tabs.findIndex(t => t.classList.contains('is-active-electricmotors-types'));
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       const next = (current + dir + tabs.length) % tabs.length;
       tabs[next].focus();
@@ -429,7 +429,7 @@ function smoothScrollTo(targetSelector) {
     });
 
     // Init: use the one marked active or the first
-    activate(tabs.find(t => t.classList.contains('is-active-solar-system-types')) || tabs[0]);
+    activate(tabs.find(t => t.classList.contains('is-active-electricmotors-types')) || tabs[0]);
   });
 })();
 
@@ -543,11 +543,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Intersection Observer for gentle reveals */
 (function () {
-  const items = document.querySelectorAll('.reveal-lv-electrical-panel-');
+  const items = document.querySelectorAll('.reveal-electricmotors-panel-');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-panel-');
+        e.target.classList.add('reveal-in-electricmotors-panel-');
         io.unobserve(e.target);
       }
     });
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
   items.forEach(el => io.observe(el));
 
   /* Simple form handler (prevent empty submit in demo) */
-  const form = document.getElementById('service-form-lv-electrical-panel-');
+  const form = document.getElementById('service-form-electricmotors-panel-');
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(form);
@@ -676,11 +676,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Simple reveal on scroll */
 (() => {
-  const els = document.querySelectorAll('.reveal-lv-electrical-panel-');
+  const els = document.querySelectorAll('.reveal-electricmotors-panel-');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-panel-');
+        e.target.classList.add('reveal-in-electricmotors-panel-');
         io.unobserve(e.target);
       }
     });
@@ -691,11 +691,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Reveal on scroll for the About section
 (() => {
-  const items = document.querySelectorAll('.reveal-lv-electrical-about-');
+  const items = document.querySelectorAll('.reveal-electricmotors-about-');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-about-');
+        e.target.classList.add('reveal-in-electricmotors-about-');
         io.unobserve(e.target);
       }
     });
@@ -705,12 +705,12 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 (() => {
   const els = document.querySelectorAll(
-    '.reveal-left-lv-electrical-services, .reveal-right-lv-electrical-services, .reveal-up-lv-electrical-services'
+    '.reveal-left-electricmotors-services, .reveal-right-electricmotors-services, .reveal-up-electricmotors-services'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-services');
+        e.target.classList.add('reveal-in-electricmotors-services');
         io.unobserve(e.target);
       }
     });
@@ -720,12 +720,12 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 (() => {
   const els = document.querySelectorAll(
-    '.reveal-left-lv-electrical-services, .reveal-right-lv-electrical-services, .reveal-up-lv-electrical-services'
+    '.reveal-left-electricmotors-services, .reveal-right-electricmotors-services, .reveal-up-electricmotors-services'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-services');
+        e.target.classList.add('reveal-in-electricmotors-services');
         io.unobserve(e.target);
       }
     });
@@ -734,12 +734,12 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 (() => {
   const els = document.querySelectorAll(
-    '.reveal-left-lv-electrical-services, .reveal-right-lv-electrical-services, .reveal-up-lv-electrical-services'
+    '.reveal-left-electricmotors-services, .reveal-right-electricmotors-services, .reveal-up-electricmotors-services'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-services');
+        e.target.classList.add('reveal-in-electricmotors-services');
         io.unobserve(e.target);
       }
     });
@@ -749,12 +749,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // Simple reveal on scroll for the process section
 (() => {
   const els = document.querySelectorAll(
-    '.reveal-left-lv-electrical-process, .reveal-right-lv-electrical-process'
+    '.reveal-left-electricmotors-process, .reveal-right-electricmotors-process'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('reveal-in-lv-electrical-process');
+        e.target.classList.add('reveal-in-electricmotors-process');
         io.unobserve(e.target);
       }
     });
@@ -765,12 +765,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // Reveal-on-scroll for the Why Choose Us section
 (() => {
   const targets = document.querySelectorAll(
-    '.reveal-left-le-electrical-why-us, .reveal-right-le-electrical-why-us, .reveal-top-le-electrical-why-us, .reveal-bottom-le-electrical-why-us'
+    '.reveal-left-electricmotors-why-us, .reveal-right-electricmotors-why-us, .reveal-top-electricmotors-why-us, .reveal-bottom-electricmotors-why-us'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-in-le-electrical-why-us');
+        entry.target.classList.add('reveal-in-electricmotors-why-us');
         io.unobserve(entry.target);
       }
     });
@@ -815,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li>  Servo Motors:   Often used in robotics and CNC machines for accurate positioning.</li>
     </ul>
   `,
-      image: { src: '../static/images/picflow/type1.avif', alt: 'Industrial DC motor with high torque output' }
+      image: { src: '../static/images/motor/type1.avif', alt: 'Industrial DC motor with high torque output' }
     },
     synchronousmotors: {
       title: 'Synchronous Motors',
@@ -840,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li>  Load Compensation:   Utilized as synchronous condensers to control voltage stability in transmission systems.</li>
     </ul>
   `,
-      image: { src: '../static/images/picflow/type2.avif', alt: 'Large synchronous motor used for industrial constancy' }
+      image: { src: '../static/images/motor/type2.avif', alt: 'Large synchronous motor used for industrial constancy' }
     },
     '3phaseinduction': {
       title: '3 Phase Induction Motors',
@@ -867,7 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li>  HVAC Systems:   Used extensively in large-scale heating, ventilation, and air conditioning systems.</li>
     </ul>
   `,
-      image: { src: '../static/images/picflow/type3.avif', alt: 'Industrial three-phase induction motor' }
+      image: { src: '../static/images/motor/type3.avif', alt: 'Industrial three-phase induction motor' }
     },
     singlephaseinduction: {
       title: 'Single Phase Induction Motors',
@@ -891,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li>  Shaded Pole Motors:   Very simple, low-power, and low-cost, typically used in small fans and blowers.</li>
     </ul>
   `,
-      image: { src: '../static/images/picflow/type4.avif', alt: 'Single-phase induction motor with starting capacitor' }
+      image: { src: '../static/images/motor/type4.avif', alt: 'Single-phase induction motor with starting capacitor' }
     },
     bearings: {
       title: 'Ball & Roller Bearings',
@@ -917,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </ul>
   `,
       image: {
-        src: "../static/images/picflow/type5.avif",
+        src: "../static/images/motor/type5.avif",
         alt: "Precision ball and roller bearings for industrial machinery"
       }
     },
@@ -945,7 +945,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li>  Marine/Offshore:   Motors with marine-grade materials and enclosures to withstand corrosive environments.</li>
     </ul>
   `,
-      image: { src: '../static/images/picflow/type6.avif', alt: 'Specialized electric motor designed for high precision or hazardous environments' }
+      image: { src: '../static/images/motor/type6.avif', alt: 'Specialized electric motor designed for high precision or hazardous environments' }
     },
 
 
@@ -980,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- CLICK HANDLER (delegated) ---
   grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.svc-cta-lv-electrical-services');
+    const btn = e.target.closest('.svc-cta-electricmotors-services');
     if (!btn) return;
     const key = btn.getAttribute('data-detail');
     const currentTitle = detail.querySelector('h3')?.textContent || '';
@@ -993,7 +993,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- EXPLORE / VIEW LESS toggle (uses .is-hidden on extra cards) ---
   if (exploreBtn) {
-    const allCards = Array.from(grid.querySelectorAll('.svc-item-lv-electrical-services'));
+    const allCards = Array.from(grid.querySelectorAll('.svc-item-electricmotors-services'));
     const extraCards = allCards.slice(3); // cards 4..7
     let expanded = false;
 
@@ -1013,7 +1013,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       // retrigger reveal animations if you use them
       extraCards.forEach(el => {
-        el.classList.remove('reveal-in-lv-electrical-services');
+        el.classList.remove('reveal-in-electricmotors-services');
         void el.offsetWidth;
       });
     }
@@ -1029,14 +1029,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- SCROLL REVEAL (bi-directional) ---
   const revealEls = document.querySelectorAll(
-    '.reveal-left-lv-electrical-services, .reveal-right-lv-electrical-services, .reveal-up-lv-electrical-services'
+    '.reveal-left-electricmotors-services, .reveal-right-electricmotors-services, .reveal-up-electricmotors-services'
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-in-lv-electrical-services');
+        entry.target.classList.add('reveal-in-electricmotors-services');
       } else {
-        entry.target.classList.remove('reveal-in-lv-electrical-services');
+        entry.target.classList.remove('reveal-in-electricmotors-services');
       }
     });
   }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
@@ -1045,7 +1045,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
   const modal = document.getElementById('csc-modal');
   const form = document.getElementById('csc-form');
-  const close = modal.querySelector('.modal-close-csc-solar-system-csc-products');
+  const close = modal.querySelector('.modal-close-csc-electricmotors-csc-products');
   const successPane = document.getElementById('csc-success');
   const docNameInput = document.getElementById('csc-doc-name');
 
@@ -1063,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Open from each "Request Download" button
-  document.querySelectorAll('.request-download-csc-solar-system-csc-products').forEach(btn => {
+  document.querySelectorAll('.request-download-csc-electricmotors-csc-products').forEach(btn => {
     btn.addEventListener('click', () => {
       docNameInput.value = btn.dataset.doc || '';
       openModal();
@@ -1072,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Close handlers
   close.addEventListener('click', closeModal);
-  modal.querySelector('.modal-backdrop-csc-solar-system-csc-products')
+  modal.querySelector('.modal-backdrop-csc-electricmotors-csc-products')
     .addEventListener('click', closeModal);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 })();

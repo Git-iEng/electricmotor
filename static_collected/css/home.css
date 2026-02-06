@@ -1,959 +1,2881 @@
+html,
 body {
-  padding-top: 5.5rem; /* 3.5rem header + 1rem spacing */
-   /* background-color: #f5f5f5; */
-}
-/* Style the carousel items */
-.carousel-item img {
-    width: 100%;
-    height: 500px; /* Set the height of the carousel */
-    object-fit: cover; /* Cover the space while maintaining aspect ratio */
-}
-
-/* Carousel Caption Styling */
-.carousel-caption {
-    position: absolute;
-    bottom: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    color: white;
-}
-
-.carousel-caption h5 {
-    font-size: 36px;
-    font-weight: bold;
-}
-
-.carousel-caption p {
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-.carousel-caption .btn {
-    background-color: #FF6600; /* Button color */
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-}
-
-/* Left and Right Control Arrows Styling */
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-    background-color: #FF6600; /* Orange color for the arrows */
-    border-radius: 50%;
-    padding: 15px;
-}
-/* ---- Toasts ------------------------------------------------------------ */
-.cmms-toast-wrap{
-  position:fixed; top:18px; right:18px; z-index:10000;
-  display:flex; flex-direction:column; gap:10px; pointer-events:none;
-}
-.cmms-toast{
-  pointer-events:auto; display:flex; align-items:center; gap:10px;
-  padding:12px 14px; border-radius:12px; color:#fff; font:600 14px/1.3 system-ui,Segoe UI,Arial;
-  box-shadow:0 12px 40px rgba(10,36,60,.18); max-width:420px; animation:cmms-toast-in .18s ease;
-}
-.cmms-toast--error{ background:#d72c2c; }
-.cmms-toast--ok{ background:#0c8c73; }
-.cmms-toast__close{ background:transparent; border:0; color:#fff; font-size:18px; line-height:1; cursor:pointer; }
-@keyframes cmms-toast-in{ from{transform:translateY(-6px); opacity:0} to{transform:none; opacity:1} }
-
-.container {
-  /* max-width: 1200px; */
-  margin: 0 auto;
-  /* padding: 0 20px; responsive side padding */
-}
-
-/* Basic Reset */
-* {
   margin: 0;
+  /* remove default 8px margin that causes scroll with full-bleed rows */
   padding: 0;
-  box-sizing: border-box;
- 
-}
-.hero-section {
- 
-  background-color: #f5f5f5;
-  padding: 20px 5%;
-  /* max-width: 1200px; */
-  /* margin-inline: 1.5rem; */
+  width: 100%;
+  overflow-x: hidden;
+  /* belt-and-suspenders: stop any stray overflow */
 }
 
-.hero-container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-   position: relative; /* ✅ new */
+/* ============= THEME TOKENS ============= */
+:root {
+  --muted-meet-ieng-about: #6a7a89;
+  --teal-700-solar: #0f766e;
+  --cyan-800-solar: #155e75;
+  --ink-solar: #0b1220;
+  --muted-solar: #6b7a8c;
+  --bg-solar: #ffffff;
+  --card-solar: #0f1b2a;
+  --white-solar: #ffffff;
+  --radius-xxl-solar: 22px;
+  --shadow-soft-solar: 0 10px 30px rgba(0, 0, 0, .08);
+  --container-w-solar: 1200px;
+  --header-h-solar: 72px;
+
+  /* for scroll-margin if needed */
 }
 
-/* LEFT TEXT BLOCK */
-.hero-text {
-  flex: 1 1 500px;
-  max-width: 700px;
+section[id] {
+  scroll-margin-top: var(--header-h-solar);
+}
+
+/* ============= BASE LAYOUT ============= */
+.container-electricmotors {
+  width: min(92vw, var(--container-w-solar));
+  margin-inline: auto;
+}
+
+.section-hero-electricmotors {
   position: relative;
-  z-index: 3;
-  margin-right: -150px; /* ✅ adjust this value as needed */
+  background: var(--bg-solar);
+  padding-top: 3vw;
+  padding: clamp(48px, 2.2vw, 80px) 0 0;
 }
 
-.hero-title {
-  font-size: 3rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.2;
-  color: #000;
+.grid-hero-electricmotors {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
 }
 
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: #333;
-  margin-bottom: 30px;
-  line-height: 1.6;
+.hero-left-electricmotors {}
+
+.hero-right-electricmotors {
+  justify-self: end;
 }
 
-.hero-buttons {
+.hero-title-electricmotors {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: .2px;
+  color: var(--ink-solar);
+  margin: 0 0 14px;
+  font-weight: 800;
+  margin-top: 30px;
+}
+
+.accent-electricmotors {
+  color: var(--teal-700-solar);
+}
+
+.hero-sub-electricmotors {
+  color: var(--muted-solar);
+  margin: 0 0 26px;
+  font-size: clamp(15px, 1.8vw, 18px);
+}
+
+.hero-cta-electricmotors {
   display: flex;
-  gap: 15px;
+  gap: 12px;
 }
 
-.btn {
-  padding: 12px 24px;
-  font-size: 1rem;
-  border-radius: 10px;
+.btn-primary-electricmotors,
+.btn-ghost-electricmotors {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
-.btn-primary {
-  background-color: #000;
+.btn-primary-electricmotors {
+  background: linear-gradient(135deg, var(--teal-700-solar), var(--cyan-800-solar));
+  color: var(--white-solar);
+  box-shadow: var(--shadow-soft-solar);
+}
+
+.btn-primary-electricmotors:hover {
+  transform: translateY(-2px);
+}
+
+.btn-ghost-electricmotors {
+  background: transparent;
+  border-color: var(--cyan-800-solar);
+  color: var(--cyan-800-solar);
+}
+
+.btn-ghost-electricmotors:hover {
+  background: var(--cyan-800-solar);
+  color: var(--white-solar);
+}
+
+.hero-img-electricmotors {
+  width: min(520px, 40vw);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(6, 18, 32, .18);
+  display: block;
+}
+
+.hero-band-electricmotors {
+  display: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(10%);
+  /* nudged to sit under the image like the reference */
+  bottom: 32px;
+  width: min(550px, 40vw);
+  height: 100px;
+  background: var(--card-solar);
+  border-bottom-left-radius: var(--radius-xxl-solar);
+  border-bottom-right-radius: var(--radius-xxl-solar);
+  z-index: 0;
+}
+
+.hero-right-electricmotors,
+.hero-left-electricmotors {
+  position: relative;
+  z-index: 1;
+}
+
+/* Trusted section */
+.section-trusted-electricmotors {
+  background: #0f1b2a;
+  /* deep slate like your screenshot */
   color: #fff;
+  padding: clamp(56px, 8vw, 84px) 0;
+  margin-top: clamp(28px, 6vw, 60px);
 }
 
-.btn-primary:hover {
-  background-color: #222;
+.trusted-heading-electricmotors {
+  text-align: center;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 800;
+  letter-spacing: .2px;
+  margin: 0 0 clamp(18px, 3vw, 24px);
 }
 
-.btn-secondary {
-  background-color: #ccc;
-  color: #000;
+/* Logo carousel */
+.logos-wrap-electricmotors {
+  overflow: hidden;
+  position: relative;
+  padding: 6px 0;
+  /* subtle breathing space */
+  background: transparent;
+  /* no panel look */
+  border-radius: 0;
 }
 
-.btn-secondary:hover {
-  background-color: #bbb;
+.logos-track-electricmotors {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 46px);
+  padding-inline: 12px;
+  animation: marquee-electricmotors 28s linear infinite;
+  will-change: transform;
 }
 
-/* RIGHT IMAGE BLOCK */
-.hero-image-wrapper {
-    position: relative;
-  flex: 1 1 500px;
-  max-width: 600px;
+.logos-wrap-electricmotors:hover .logos-track-electricmotors {
+  animation-play-state: paused;
+}
+
+.logo-item-electricmotors {
+  height: clamp(22px, 3.2vw, 34px);
+  width: auto;
+  opacity: .9;
+  filter: invert(1) grayscale(1) contrast(1.15);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.logo-item-electricmotors:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+@keyframes marquee-electricmotors {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* --- DOTS (pagination) --- */
+.dots-electricmotors {
   display: flex;
   justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border-radius: 20px;
+  gap: 8px;
+  margin-top: clamp(10px, 2vw, 14px);
 }
 
-/* ===== Reveal on scroll ===== */
-.reveal-mobility{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity .5s ease, transform .5s ease;
-  will-change:transform, opacity;
+.dot-electricmotors {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease;
 }
-.reveal-mobility[data-reveal="left"]{ transform:translateX(32px); }
-.reveal-mobility[data-reveal="right"]{ transform:translateX(-32px); }
-.reveal-mobility.is-visible-mobility{
-  opacity:1;
-  transform:none;
+
+.dot-electricmotors.is-active-electricmotors {
+  background: rgba(255, 255, 255, .85);
+  transform: scale(1.15);
+}
+
+/* ============= SCROLL REVEAL ============= */
+.reveal-electricmotors {
+  opacity: 0;
+  transform: translateY(28px) scale(.98);
+  transition: opacity .7s cubic-bezier(.2, .65, .2, 1),
+    transform .7s cubic-bezier(.2, .65, .2, 1);
+}
+
+.in-view-electricmotors {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .logos-track-electricmotors {
+    animation: none;
+  }
+
+  .reveal-electricmotors,
+  .in-view-electricmotors {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ============= RESPONSIVE ============= */
+@media (max-width: 960px) {
+  .grid-hero-electricmotors {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-right-electricmotors {
+    justify-self: start;
+  }
+
+  .hero-img-electricmotors,
+  .hero-band-electricmotors {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .hero-band-electricmotors {
+    left: 0;
+    transform: none;
+  }
+}
+
+/* --- RESPONSIVE polish --- */
+@media (max-width: 960px) {
+  .grid-hero-electricmotors {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-img-electricmotors {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .logos-track-electricmotors {
+    gap: 24px;
+  }
+
+  .trusted-heading-electricmotors {
+    font-size: 18px;
+  }
+}
+
+/* ========= Overlap settings ========= */
+:root {
+  --overlap-solar: 64px;
+  /* how much the image dips into the next section on desktop */
+}
+
+/* Make sure the hero image can layer above the next section */
+.section-hero-electricmotors {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-right-electricmotors {
+  position: relative;
+}
+
+.hero-img-electricmotors {
+  position: relative;
+  z-index: 3;
+  /* sits above the Trusted section */
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(6, 18, 32, .18);
+}
+
+/* Remove the old base band if still present */
+.hero-band-electricmotors {
+  display: none !important;
+}
+
+/* ===== Desktop/Large: create the overlap ===== */
+@media (min-width: 961px) {
+
+  /* Dip the image down */
+  .hero-img-electricmotors {
+    transform: translateY(var(--overlap-solar));
+  }
+
+  /* Pull the Trusted section up so the image overlaps it */
+  .section-trusted-electricmotors {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--overlap-solar) * -1);
+    /* move section upward */
+    padding-top: calc(clamp(56px, 8vw, 84px) + var(--overlap-solar));
+    /* keep heading in place */
+    /* Optional: soften the seam as it tucks under the image */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+}
+
+/* ===== Mobile/Tablet: no overlap (clean stack) ===== */
+@media (max-width: 960px) {
+  .hero-img-electricmotors {
+    transform: none;
+  }
+
+  .section-trusted-electricmotors {
+    margin-top: clamp(28px, 6vw, 60px);
+    /* your normal spacing */
+    padding-top: clamp(56px, 8vw, 84px);
+  }
+}
+
+/* Stop marquee while user is paging via dots */
+.logos-track-electricmotors.manual-electricmotors {
+  animation: none !important;
+}
+
+
+
+/* why us */
+
+/* ====== WHY section: structure ====== */
+.section-why-electricmotors-why {
+  background: var(--bg-solar);
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+
+.eyebrow-electricmotors-why {
+  color: var(--teal-700-solar);
+  font-weight: 800;
+  letter-spacing: .4px;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.title-electricmotors-why {
+  text-align: center;
+  color: var(--ink-solar);
+  font-size: clamp(24px, 4vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 clamp(28px, 5vw, 48px);
+  font-weight: 800;
+}
+
+/* Grid with subtle vertical dividers like your screenshot */
+.grid-electricmotors-why {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px);
+  position: relative;
+}
+
+/* create column separators */
+.grid-electricmotors-why>.card-electricmotors-why {
+  position: relative;
+  padding: clamp(16px, 3vw, 22px);
+  background: transparent;
+}
+
+.grid-electricmotors-why>.card-electricmotors-why:nth-child(1),
+.grid-electricmotors-why>.card-electricmotors-why:nth-child(2),
+.grid-electricmotors-why>.card-electricmotors-why:nth-child(4),
+.grid-electricmotors-why>.card-electricmotors-why:nth-child(5) {
+  border-right: 1px solid rgba(21, 94, 117, .15);
+  /* cyan-800 at low opacity */
+}
+
+.grid-electricmotors-why>.card-electricmotors-why:nth-child(n+4) {
+  border-top: 1px solid rgba(21, 94, 117, .15);
+}
+
+/* card content */
+.icon-wrap-electricmotors-why {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal-700-solar), var(--cyan-800-solar));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, .25);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.icon-wrap-electricmotors-why i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.card-title-electricmotors-why {
+  margin: 0 0 6px;
+  font-weight: 800;
+  color: var(--ink-solar);
+  font-size: clamp(16px, 2vw, 18px);
+}
+
+.card-text-electricmotors-why {
+  margin: 0;
+  color: var(--muted-solar);
+  font-size: clamp(14px, 1.9vw, 16px);
+  line-height: 1.65;
+}
+
+/* ====== Reveal Animations (slow) ======
+   Uses your existing JS: it toggles .in-view-electricmotors.
+   Add direction classes ending with -electricmotors-why.
+*/
+.reveal-left-electricmotors-why,
+.reveal-right-electricmotors-why,
+.reveal-top-electricmotors-why,
+.reveal-bottom-electricmotors-why {
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 1.05s cubic-bezier(.2, .65, .2, 1),
+    transform 1.05s cubic-bezier(.2, .65, .2, 1);
+  will-change: opacity, transform;
+}
+
+/* initial offsets */
+.reveal-left-electricmotors-why {
+  transform: translateX(-28px);
+}
+
+.reveal-right-electricmotors-why {
+  transform: translateX(28px);
+}
+
+.reveal-top-electricmotors-why {
+  transform: translateY(-28px);
+}
+
+.reveal-bottom-electricmotors-why {
+  transform: translateY(28px);
+}
+
+/* when JS adds .in-view-electricmotors to the same element */
+.in-view-electricmotors.reveal-left-electricmotors-why,
+.in-view-electricmotors.reveal-right-electricmotors-why,
+.in-view-electricmotors.reveal-top-electricmotors-why,
+.in-view-electricmotors.reveal-bottom-electricmotors-why {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* prefer-reduced-motion: show everything without animation */
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal-left-electricmotors-why,
+  .reveal-right-electricmotors-why,
+  .reveal-top-electricmotors-why,
+  .reveal-bottom-electricmotors-why {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 992px) {
+  .grid-electricmotors-why {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* tidy borders for 2-column layout */
+  .grid-electricmotors-why>.card-electricmotors-why {
+    border-right: none;
+    border-top: none;
+  }
+
+  .grid-electricmotors-why>.card-electricmotors-why:nth-child(odd) {
+    border-right: 1px solid rgba(21, 94, 117, .15);
+  }
+
+  .grid-electricmotors-why>.card-electricmotors-why:nth-child(n+3) {
+    border-top: 1px solid rgba(21, 94, 117, .15);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid-electricmotors-why {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-electricmotors-why>.card-electricmotors-why {
+    border: none !important;
+    padding: 14px 2px;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  /* remove default 8px margin that causes scroll with full-bleed rows */
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  padding-top: 1rem;
+  /* belt-and-suspenders: stop any stray overflow */
+}
+
+
+/* ===== Tokens (keep consistent with your hero palette) ===== */
+:root {
+  --ink-lv: #0b1220;
+  --muted-lv: #6b7a8c;
+  --cta-lv: #e85b2a;
+  --panel-lv: #eef2f7;
+  --white-lv: #ffffff;
+  --container-w-lv: 1200px;
+  --radius-lv: 16px;
+  --shadow-soft-lv: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+/* ===== Layout ===== */
+.section-about-electricmotors-about- {
+  background: #fff;
+  padding: clamp(46px, 3.6vw, 70px) 0;
+}
+
+.container-electricmotors-about- {
+  width: 100%;
+  max-width: var(--container-w-lv);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+.grid-electricmotors-about- {
+  display: grid;
+  grid-template-columns: .4fr .6fr;
+  gap: clamp(16px, 3.8vw, 42px);
+  align-items: center;
+}
+
+/* ===== Media ===== */
+.media-electricmotors-about- {
+  margin: 0;
+}
+
+.img-electricmotors-about- {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft-lv);
+  object-fit: cover;
+}
+
+/* ===== Copy ===== */
+.copy-electricmotors-about- {
+  color: var(--ink-lv);
+}
+
+.eyebrow-electricmotors-about- {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #3b82f6;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.zap-electricmotors-about- {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .05));
+}
+
+.title-electricmotors-about- {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: var(--ink-lv);
+}
+
+.lead-electricmotors-about- {
+  margin: 0 0 12px;
+  color: var(--muted-lv);
+  font-size: clamp(14px, 1.5vw, 16px);
+}
+
+.benefits-electricmotors-about- {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.benefits-electricmotors-about- li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-lv);
+  font-weight: 600;
+}
+
+.dot-electricmotors-about- {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 8px;
+  background: var(--cta-lv);
+  box-shadow: 0 0 0 3px rgba(232, 91, 42, .15);
+}
+
+.btn-primary-electricmotors-about- {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ink-lv);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.btn-primary-electricmotors-about-:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  background: #274b87;
+}
+
+/* ===== Rating Card ===== */
+.rating-card-electricmotors-about- {
+  background: var(--panel-lv);
+  border-radius: 12px;
+  padding: clamp(14px, 2.6vw, 20px);
+  text-align: center;
+  box-shadow: var(--shadow-soft-lv);
+}
+
+.score-electricmotors-about- {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 900;
+  color: #274b87;
+}
+
+.stars-electricmotors-about- {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 18px;
+  line-height: 1;
+  margin: 6px 0 4px;
+}
+
+.stars-electricmotors-about- span {
+  color: #f59e0b;
+}
+
+/* gold */
+.half-electricmotors-about- {
+  color: #f59e0b;
+  opacity: .5;
+}
+
+.rating-note-electricmotors-about- {
+  margin: 0;
+  color: #6b7a8c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== Reveal animation ===== */
+.reveal-electricmotors-about- {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal-in-electricmotors-about- {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1024px){
-  .better-row-mobility,
-  .better-row-alt-mobility{
-    grid-template-columns:1fr;          /* stack */
+@media (max-width: 1024px) {
+  .grid-electricmotors-about- {
+    grid-template-columns: 1fr 1fr;
   }
-  .better-media-mobility img{ max-height:420px; }
-}
-@media (max-width: 560px){
-  .better-pill-mobility{ font-size:13px; padding:9px 12px; }
+
+  .rating-card-electricmotors-about- {
+    order: 3;
+  }
 }
 
-/* Gradient overlay */
-.hero-image-wrapper::before {
+@media (max-width: 680px) {
+  .grid-electricmotors-about- {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-card-electricmotors-about- {
+    max-width: 360px;
+  }
+}
+
+/* =============== TOKENS =============== */
+:root {
+  --ink-lv: #0b1220;
+  --muted-lv: #6b7a8c;
+  --white-lv: #ffffff;
+  --cta-orange-lv: #0f766e;
+  --brand-blue-lv: #234a85;
+  --panel-border-lv: #e7edf5;
+  --shadow-soft-lv: 0 12px 28px rgba(0, 0, 0, .10);
+  --container-w-lv: 1200px;
+  --radius-lv: 12px;
+
+  /* overlap distance of the white card onto the hero image */
+  --services-overlap: clamp(36px, 2vw, 72px);
+}
+
+/* =============== HERO / IMAGE STRIP =============== */
+.section-services-electricmotors-services {
+  position: relative;
+  color: var(--white-lv);
+  /* room for heading row; bottom padding is small because the card will overlap */
+  padding: clamp(28px, 5vw, 56px) 0 clamp(32px, 4vw, 48px);
+  overflow: clip;
+
+  /* set your background image here (no inline styles) */
+  background-image: url("../images/picflow/Components.avif");
+  background-size: cover;
+  background-position: center right;
+  /* give the band a stable minimum height without capping large screens */
+  min-height: clamp(280px, 45vh, 520px);
+}
+
+.section-services-electricmotors-services::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 80%);
-  z-index: 2;
+  /* dark-to-light gradient like your reference */
+  background: linear-gradient(90deg, rgba(12, 21, 36, .92) 0%, rgba(12, 21, 36, .70) 45%, rgba(12, 21, 36, .20) 80%);
   pointer-events: none;
-  border-radius: 20px;
 }
-.hero-img {
- width: 105%;
+
+/* ===== Header Row ===== */
+.services-head-electricmotors-services {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-w-lv);
+  margin-inline: auto;
+  padding: 0 clamp(16px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 16px;
+}
+
+.eyebrow-electricmotors-services {
+  display: inline-block;
+  color: #1dcabc;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.title-electricmotors-services {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.btn-orange-electricmotors-services {
+  align-self: start;
+  background: var(--cta-orange-lv);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 14px;
+  /* border-radius: 10px; */
+  box-shadow: var(--shadow-soft-lv);
+  transition: transform .2s ease, filter .2s ease, background .2s ease;
+}
+
+.btn-orange-electricmotors-services:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  background: var(--brand-blue-lv);
+}
+
+/* =============== OVERLAP SECTION (WHITE CARD) =============== */
+/* This is your second <section>. It pulls upward by the overlap distance. */
+.section-services-electricmotors-services2 {
+  position: relative;
+  margin-top: calc(-1 * var(--services-overlap));
+  /* keep stacking context tidy */
+  z-index: 2;
+  margin-bottom: 2rem;
+}
+
+/* Wrapper that centers the card and adds side padding */
+.services-card-electricmotors-services {
+  max-width: var(--container-w-lv);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 28px);
+}
+
+/* The white card */
+.grid-electricmotors-services {
+  background: #fff;
+  border: 1px solid var(--panel-border-lv);
+  /* border-radius: 18px; */
+  box-shadow: var(--shadow-soft-lv);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+
+/* Thin dividers between columns on desktop */
+.grid-electricmotors-services>.svc-item-electricmotors-services:not(:last-child) {
+  border-right: 1px solid var(--panel-border-lv);
+}
+
+/* =============== SERVICE ITEM =============== */
+.svc-item-electricmotors-services {
+  padding: clamp(18px, 3vw, 26px);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+}
+
+.svc-icon-electricmotors-services {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #1f2937;
+}
+
+.svc-icon-electricmotors-services i {
+  font-size: 22px;
+}
+
+.svc-title-electricmotors-services {
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-title-electricmotors-services a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.svc-title-electricmotors-services a:hover {
+  text-decoration: underline;
+}
+
+.svc-text-electricmotors-services {
+  margin: 0;
+  color: var(--muted-lv);
+  font-size: 14px;
+}
+
+/* .arrow-electricmotors-services{ font-weight: 800; } */
+
+/* =============== SCROLL REVEAL (optional) =============== */
+.reveal-left-electricmotors-services,
+.reveal-right-electricmotors-services,
+.reveal-up-electricmotors-services {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s cubic-bezier(.2, .65, .2, 1),
+    transform .7s cubic-bezier(.2, .65, .2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left-electricmotors-services {
+  transform: translateX(-28px);
+}
+
+.reveal-right-electricmotors-services {
+  transform: translateX(28px);
+}
+
+.reveal-in-electricmotors-services {
+  opacity: 1 !important;
+  transform: translateX(0) translateY(0) !important;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 1024px) {
+  .services-head-electricmotors-services {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .btn-orange-electricmotors-services {
+    justify-self: start;
+  }
+
+  .grid-electricmotors-services {
+    grid-template-columns: 1fr;
+    /* stack cards */
+    /* border-radius: 14px; */
+  }
+
+  .grid-electricmotors-services>.svc-item-electricmotors-services:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border-lv);
+  }
+}
+
+@media (max-width: 640px) {
+
+  /* a little less overlap on very small screens */
+  :root {
+    --services-overlap: clamp(20px, 7vw, 40px);
+  }
+
+  .section-services-electricmotors-services {
+    padding-bottom: clamp(28px, 5vw, 40px);
+    min-height: clamp(260px, 40vh, 420px);
+    background-position: center;
+    /* center crop on small screens */
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal-left-electricmotors-services,
+  .reveal-right-electricmotors-services,
+  .reveal-up-electricmotors-services {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Defaults if not defined elsewhere */
+:root {
+  --services-overlap: 64px;
+  --container-w-lv: 1200px;
+  --shadow-soft-lv: 0 18px 40px rgba(0, 0, 0, .08);
+}
+
+/* Hide extra cards initially */
+.is-hidden {
+  display: none;
+}
+
+/* Details row spans full grid width and keeps your flat style */
+.svc-detail-electricmotors-services {
+  grid-column: 1 / -1;
+  display: none;
+  background: #fff;
+  border-top: 1px solid var(--panel-border-lv);
+  /* border-radius: 0 0 18px 18px;  -- outer radius intentionally disabled per your spec */
+  padding: clamp(18px, 3vw, 28px);
+  animation: svcDetailIn .45s cubic-bezier(.2, .65, .2, 1);
+}
+
+@keyframes svcDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Detail content layout */
+.svc-detail-electricmotors-services h3 {
+  margin: 0 0 6px 0;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-detail-electricmotors-services p {
+  margin: 0 0 10px 0;
+  color: var(--muted-lv);
+  font-size: 14px;
+}
+
+.svc-detail-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 18px;
+  color: var(--ink-lv);
+  font-size: 14px;
+  list-style: disc;
+}
+
+/* Re-animate on scroll up/down (toggle reveal-in when entering/leaving) */
+.reveal-left-electricmotors-services,
+.reveal-right-electricmotors-services,
+.reveal-up-electricmotors-services {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s cubic-bezier(.2, .65, .2, 1),
+    transform .7s cubic-bezier(.2, .65, .2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left-electricmotors-services {
+  transform: translateX(-28px);
+}
+
+.reveal-right-electricmotors-services {
+  transform: translateX(28px);
+}
+
+.reveal-in-electricmotors-services {
+  opacity: 1 !important;
+  transform: translateX(0) translateY(0) !important;
+}
+
+/* Floating Explore/View Less button */
+.btn-fab-electricmotors-services {
+  position: fixed;
+  right: clamp(2px, 1vw, 2px);
+  bottom: clamp(2px, 1vw, 2px);
+  z-index: 9999;
+  display: none;
+  /* hidden until expanded */
+  padding: 1px 1px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cta-orange-lv);
+  border: none;
+  /* border-radius: 10px; */
+  /* keep square per your “no outer radius” preference */
+  box-shadow: var(--shadow-soft-lv);
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease, background .2s ease;
+}
+
+.btn-fab-electricmotors-services:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  background: var(--brand-blue-lv);
+}
+
+/* If users prefer reduced motion, keep it steady */
+@media (prefers-reduced-motion: reduce) {
+  .btn-fab-electricmotors-services {
+    transition: none;
+  }
+}
+
+/* makes the header (with the button) stick to the top */
+.services-head-electricmotors-services {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  /* background: linear-gradient(90deg, rgba(12,21,36,.92) 0%, rgba(12,21,36,.70) 45%, rgba(12,21,36,.20) 80%); */
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* ===== tokens (align with your existing palette) ===== */
+:root {
+  --ink-lv: #0b1220;
+  --muted-lv: #6b7a8c;
+  --panel-lv: #f7f9fc;
+  --border-lv: #e7edf5;
+  --container-w-lv: 1200px;
+  --shadow-soft-lv: 0 10px 28px rgba(0, 0, 0, .08);
+  --ink-meet-ieng-about: #0b2239;
+}
+
+/* ===== section wrapper ===== */
+.section-process-electricmotors-process {
+  background: #fff;
+  padding: clamp(36px, 2vw, 80px) 0;
+}
+
+.container-electricmotors-process {
+  width: 100%;
+  max-width: var(--container-w-lv);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+.grid-electricmotors-process {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(18px, 4vw, 44px);
+  align-items: start;
+}
+
+/* ===== left column ===== */
+.media-electricmotors-process {
+  margin: 0 0 clamp(12px, 2vw, 16px);
+}
+
+.img-electricmotors-process {
+  width: 100%;
   height: auto;
   display: block;
-  border-radius: 20px;
-  z-index: 1; /* Behind the gradient */
-}
-@media screen and (max-width: 768px) {
-  .hero-container {
-    flex-direction: column;
-    padding: 0;
-    gap: 14px;
-  }
-
-  .hero-text {
-    max-width: 100%;
-    text-align: left;
-    /* padding: 0 20px; */
-    margin: 0;
-    margin-right: 0px;
-  }
-
-  .hero-title {
-    font-size: 1.8rem;
-    line-height: 1.3;
-    word-break: break-word;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-    margin-bottom: 24px;
-    /* padding: 0 10px; */
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .btn {
-    width: 90%;
-  }
-
-  .hero-image-wrapper {
-      /* padding: 0 20px; */
-    width: 100%;
-    margin: 0 auto;
-    border-radius: 15px;
-  }
-
-  .hero-image-wrapper::before {
-    display: none;
-  }
-
-  .hero-img {
-   width: 100%;          /* 🔁 Reset to full width */
-    height: auto;
-    border-radius: 15px;  
-    display: block;
-    z-index: 1;
-    margin-top: -400px;
-  }
-}
-
-.features-section {
-  background-color: #f7f7f7;
-  padding: 2rem 1rem;
-  text-align: center;
-}
-
-.features-section .container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.features-section h2 {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.features-section .subheading {
-  color: #555;
-  font-size: 1rem;
-  margin-bottom: 1rem;
-}
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.feature-card {
-  background: #fff;
-  padding: 2rem;
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-  text-align: left;
+  object-fit: cover;
+  box-shadow: var(--shadow-soft-lv);
 }
 
-.feature-card .icon {
-  font-size: 1.75rem;
+.eyebrow-electricmotors-process {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: #3b82f6;
+  text-decoration: none;
+  margin: 6px 0;
+}
+
+.bolt-icon-electricmotors-process {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.title-electricmotors-process {
+  margin: 4px 0 8px;
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--ink-lv);
+}
+
+.lead-electricmotors-process {
+  margin: 0 0 14px;
+  color: var(--muted-lv);
+  font-size: clamp(14px, 1.6vw, 16px);
+  max-width: 56ch;
+}
+
+/* NOTE: the button uses .btn-orange-electricmotors-services from your existing CSS */
+
+/* ===== right column: vertical timeline ===== */
+.timeline-electricmotors-process {
+  position: relative;
+  background: #fff;
+}
+
+.timeline-list-electricmotors-process {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Vertical line */
+.timeline-list-electricmotors-process::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, #f59e0b 0 18%, #d1d9e6 18% 100%);
+  /* orange tip then light grey */
+  border-radius: 2px;
+}
+
+/* Step row */
+.timeline-item-electricmotors-process {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  /* icon column + content */
+  gap: 14px;
+  padding: clamp(10px, 2vw, 16px) 0;
+}
+
+/* Icon bubble */
+.step-icon-electricmotors-process {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: #0e1116;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .12),
+    inset 0 0 0 6px #fff;
+  /* white ring look from screenshot */
+  z-index: 1;
+}
+
+.step-icon-electricmotors-process img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
   display: block;
-  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+  /* make pngs look white if they’re dark */
 }
 
-.feature-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+/* Content */
+.step-content-electricmotors-process {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #d5deea;
 }
 
-.feature-card p {
-  color: #555;
-  font-size: 0.95rem;
+.timeline-item-electricmotors-process:last-child .step-content-electricmotors-process {
+  border-bottom: 0;
 }
 
-/* Layout control based on order */
-.feature-card:nth-child(1) {
-  grid-column: span 2;
+.step-title-electricmotors-process {
+  margin: 2px 0 4px;
+  font-weight: 800;
+  color: var(--ink-lv);
+  font-size: clamp(16px, 1.8vw, 18px);
 }
-.feature-card:nth-child(2) {
-  grid-column: span 1;
+
+.step-text-electricmotors-process {
+  margin: 0;
+  color: var(--muted-lv);
+  font-size: 14px;
+  line-height: 1.65;
 }
-.feature-card:nth-child(3) {
-  grid-column: span 1;
+
+/* ===== reveal on scroll ===== */
+.reveal-left-electricmotors-process,
+.reveal-right-electricmotors-process {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity .7s cubic-bezier(.2, .65, .2, 1),
+    transform .7s cubic-bezier(.2, .65, .2, 1);
+  will-change: opacity, transform;
 }
-.feature-card:nth-child(4){
-    grid-column: span 2;
+
+.reveal-right-electricmotors-process {
+  transform: translateX(24px);
 }
-@media (max-width: 768px) {
-  .features-grid {
+
+.reveal-in-electricmotors-process {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ===== responsive ===== */
+@media (max-width: 1024px) {
+  .grid-electricmotors-process {
     grid-template-columns: 1fr;
   }
-  .feature-card {
-    grid-column: span 1 !important;
+
+  .timeline-list-electricmotors-process::before {
+    left: 20px;
   }
 }
-/* Pricing section */
 
-.pricing-wrapper{
-    background-color: #ffffff; 
-     width: 100%;
-     padding-top: 20px;
-     padding-bottom: 20px;
-
-
-
-}
-.pricing-section {
-  max-width: 1200px;
-  margin: 0 auto;
-
-  text-align: center;
-  /* ✅ Added background */
-  
+@media (max-width: 560px) {
+  .timeline-item-electricmotors-process {
+    grid-template-columns: 44px 1fr;
+  }
 }
 
-.pricing-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal-left-electricmotors-process,
+  .reveal-right-electricmotors-process {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
-.pricing-subtitle {
-  color: #555;
-  font-size: 1rem;
-  margin-bottom: 3rem;
-}
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.pricing-card {
+/* ====== FULL-BLEED LAYOUT & NO GAP ====== */
+.section-why-electricmotors-why-us {
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-  padding: 2rem;
-  text-align: left;
-  transition: transform 0.2s ease-in-out;
+  padding: clamp(36px, 1vw, 84px) 0;
 }
 
-.pricing-card:hover {
-  transform: translateY(-5px);
+.container-electricmotors-why-us {
+  width: 100%;
+  max-width: none;
+  /* full width */
+  margin: 0;
+  /* no side gap */
+  padding: 0;
+  /* no side padding */
 }
 
-.pricing-card h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-
-.plan-desc {
-  color: #666;
-  margin-bottom: 1rem;
-}
-
-.price {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: 1rem;
-}
-
-.price span {
-  font-size: 1rem;
-  font-weight: 400;
-}
-
-.start-btn {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  padding: 0.75rem 1.5rem;
-  background-color: #f0f0f0;
-  border-radius: 6px;
-  font-weight: 600;
-  text-decoration: none;
-  color: #000;
-  transition: background-color 0.2s ease;
-}
-
-.start-btn:hover {
-  background-color: #e0e0e0;
-}
-
-.pricing-card ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.pricing-card ul li {
+/* Two-column split: no gutter */
+.grid-electricmotors-why-us {
   position: relative;
-  padding-left: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: #444;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* equal halves */
+  gap: 0;
+  /* remove gap between left & right */
+  align-items: stretch;
+  /* max-width: 1400px;    */
+  /* equal heights */
 }
 
-.pricing-card ul li::before {
-  content: '✓';
+/* LEFT dark panel: no outer radius */
+.left-electricmotors-why-us {
+  background: #0e141c;
+  color: #eef3fb;
+  border-radius: 0;
+  /* no outer rounding */
+  padding: clamp(16px, 3.2vw, 28px);
+  margin: 0;
+  /* tight to edges */
+}
+
+
+/* RIGHT image: flush, no radius */
+.media-electricmotors-why-us {
+  margin: 0;
+}
+
+.img-electricmotors-why-us {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  /* no outer rounding */
+  box-shadow: none;
+  /* remove soft edge for full-bleed feel */
+}
+
+/* ====== CONTENT (unchanged visuals) ====== */
+.eyebrow-electricmotors-why-us {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #1dcabc;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.title-electricmotors-why-us {
+  margin: 4px 0 12px;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cards-electricmotors-why-us {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card-electricmotors-why-us {
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 12px;
+  padding: 16px;
+  background: transparent;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.card-electricmotors-why-us:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  border-color: rgba(255, 255, 255, .28);
+}
+
+.card-title-electricmotors-why-us {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.card-text-electricmotors-why-us {
+  margin: 0;
+  color: #9fb0c6;
+  line-height: 1.65;
+}
+
+.footnote-electricmotors-why-us {
+  margin: 12px 0 0;
+  color: #9fb0c6;
+}
+
+.footnote-electricmotors-why-us a {
+  color: #1dcabc;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footnote-electricmotors-why-us a:hover {
+  text-decoration: underline;
+}
+
+/* ====== MIDDLE CIRCLE: ARROW ONLY ====== */
+/* keep link element as-is; we’ll hide its inner text visually and render an arrow */
+.floating-cta-electricmotors-why-us {
   position: absolute;
-  left: 0;
-  color: #00aa55;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(232, 91, 42, .35);
+  animation: spin-electricmotors-why-us 7.5s linear infinite;
+}
+
+.floating-cta-electricmotors-why-us:hover {
+  filter: brightness(1.05);
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
+/* Hide any inner text (e.g., 'Contact Us') accessibly */
+.floating-cta-electricmotors-why-us>* {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Render arrow */
+.floating-cta-electricmotors-why-us::after {
+  content: "➜";
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* keep gentle spin */
+@keyframes spin-electricmotors-why-us {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ====== REVEALS (unchanged) ====== */
+.reveal-left-electricmotors-why-us,
+.reveal-right-electricmotors-why-us,
+.reveal-top-electricmotors-why-us,
+.reveal-bottom-electricmotors-why-us {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s cubic-bezier(.2, .65, .2, 1),
+    transform .8s cubic-bezier(.2, .65, .2, 1);
+}
+
+.reveal-left-electricmotors-why-us {
+  transform: translateX(-28px);
+}
+
+.reveal-right-electricmotors-why-us {
+  transform: translateX(28px);
+}
+
+.reveal-top-electricmotors-why-us {
+  transform: translateY(-28px);
+}
+
+.reveal-bottom-electricmotors-why-us {
+  transform: translateY(28px);
+}
+
+.reveal-in-electricmotors-why-us {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width:1024px) {
+  .grid-electricmotors-why-us {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-cta-electricmotors-why-us {
+    position: static;
+    margin: 12px auto 0;
+    transform: none;
+    animation: none;
+    width: 64px;
+    height: 64px;
+  }
+
+  .img-electricmotors-why-us {
+    height: 320px;
+  }
+}
+
+@media (max-width:640px) {
+  .cards-electricmotors-why-us {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce) {
+
+  .reveal-left-electricmotors-why-us,
+  .reveal-right-electricmotors-why-us,
+  .reveal-top-electricmotors-why-us,
+  .reveal-bottom-electricmotors-why-us {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .floating-cta-electricmotors-why-us {
+    animation: none !important;
+  }
+}
+
+/* ===== Details layout with optional image ===== */
+.svc-detail-electricmotors-services {
+  grid-column: 1 / -1;
+  display: none;
+  background: #fff;
+  border-top: 1px solid var(--panel-border-lv);
+  padding: clamp(18px, 3vw, 28px);
+  animation: svcDetailIn .45s cubic-bezier(.2, .65, .2, 1);
+}
+
+@keyframes svcDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.svc-detail-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  /* image | copy */
+  gap: clamp(14px, 2.5vw, 24px);
+  align-items: start;
+}
+
+.svc-detail-figure {
+  margin: 0;
+  /* keep flat edges per your “no outer radius” style */
+  border: 1px solid var(--panel-border-lv);
+  background: #fafbfc;
+  /* border-radius: 12px;  <-- keep disabled if you want sharp corners */
+  overflow: hidden;
+}
+
+.svc-detail-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  /* keeps it tidy; adjust if needed */
+  object-fit: cover;
+}
+
+.svc-detail-copy h3 {
+  margin: 0 0 8px 0;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-detail-copy p {
+  margin: 8px 0;
+  color: var(--muted-lv);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.svc-detail-copy h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-detail-copy ul {
+  margin: 6px 0 12px 18px;
+  color: var(--ink-lv);
+  font-size: 14px;
+  line-height: 1.6;
+  list-style: disc;
+}
+
+/* Responsive stack: image above text on small screens */
+@media (max-width: 900px) {
+  .svc-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-detail-figure {
+    max-width: 640px;
+    justify-self: start;
+  }
+}
+
+.svc-detail-electricmotors-services {
+  grid-column: 1 / -1;
+  display: none;
+  background: #fff;
+  border-top: 1px solid var(--panel-border-lv);
+  padding: clamp(18px, 3vw, 28px);
+  animation: svcDetailIn .45s cubic-bezier(.2, .65, .2, 1);
+}
+
+@keyframes svcDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.svc-detail-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: clamp(14px, 2.5vw, 24px);
+  align-items: start;
+}
+
+.svc-detail-figure {
+  margin: 0;
+  border: 1px solid var(--panel-border-lv);
+  background: #fafbfc;
+  overflow: hidden;
+}
+
+.svc-detail-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.svc-detail-copy h3 {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-detail-copy p {
+  margin: 8px 0;
+  color: var(--muted-lv);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.svc-detail-copy h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-lv);
+}
+
+.svc-detail-copy ul {
+  margin: 6px 0 12px 18px;
+  color: var(--ink-lv);
+  font-size: 14px;
+  line-height: 1.6;
+  list-style: disc;
+}
+
+@media (max-width: 900px) {
+  .svc-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact CTA button */
+.svc-cta-electricmotors-services {
+  position: relative;
+  align-self: end;
+  justify-self: start;
+  display: inline-flex;
+  /* compact, not a big tile */
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  min-height: 44px;
+  width: auto;
+  /* <-- no fixed 250px */
+  background: #fff;
+  color: var(--brand-blue-lv);
+  border: 2px solid var(--brand-blue-lv);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  box-sizing: border-box;
+}
+
+/* default arrow */
+.arrow-electricmotors-services {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .25s ease;
+}
+
+/* hidden label that slides in on hover */
+.svc-cta-electricmotors-services::after {
+  /* content: "Learn More"; */
+  white-space: nowrap;
+  /* keep on one line */
+  font-weight: 800;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* hover: turn blue and show label */
+.svc-cta-electricmotors-services:hover {
+  background: var(--brand-blue-lv);
+  color: #fff;
+  border-color: var(--brand-blue-lv);
+}
+
+.svc-cta-electricmotors-services:hover .arrow-electricmotors-services {
+  transform: translateX(4px);
+}
+
+.svc-cta-electricmotors-services:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* keyboard focus */
+.svc-cta-electricmotors-services:focus-visible {
+  outline: 3px solid #ffb26b;
+  outline-offset: 2px;
+}
+
+/* optional: make it full-width on very small screens */
+@media (max-width: 560px) {
+  .svc-cta-electricmotors-services {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- MODAL (gated docs) --- */
+.modal-csc-electricmotors-csc-products {
+  position: fixed;
+  /* cover the whole viewport */
+  inset: 0;
+  display: none;
+  /* toggled via aria-hidden */
+  z-index: 9999;
+  /* sit above everything */
+}
+
+.modal-csc-electricmotors-csc-products[aria-hidden="false"] {
+  display: block;
+}
+
+.modal-backdrop-csc-electricmotors-csc-products {
+  position: absolute;
+  inset: 0;
+  /* dim + blur the entire page behind the modal */
+  background: rgba(11, 18, 32, .55);
+  backdrop-filter: blur(8px) saturate(105%);
+  -webkit-backdrop-filter: blur(8px) saturate(105%);
+  will-change: backdrop-filter;
+  z-index: 0;
+}
+
+.modal-dialog-csc-electricmotors-csc-products {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 520px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+  padding: 18px;
+  z-index: 1;
+  /* above backdrop */
+}
+
+.modal-close-csc-electricmotors-csc-products {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #6b7a8c;
+}
+
+/* lock page scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Projects */
+
+/* ================== PROJECTS ================== */
+.section-projects-electricmotors-projects {
+  background: var(--bg-solar);
+  padding: clamp(28px, 3vw, 46px) 0;
+}
+
+.header-projects-electricmotors-projects {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: clamp(16px, 1vw, 24px);
+}
+
+.projects-kicker-electricmotors-projects {
+  color: var(--teal-700-solar);
+  font-weight: 800;
+  letter-spacing: .4px;
+  margin: 0 0 6px;
+}
+
+.projects-title-electricmotors-projects {
+  margin: 0;
+  color: var(--ink-solar);
+  font-weight: 800;
+  font-size: clamp(22px, 3.4vw, 34px);
+}
+
+/* arrows */
+.projects-nav-electricmotors-projects {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.btn-nav-electricmotors-projects {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid var(--teal-700-solar);
+  color: var(--teal-700-solar);
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s, opacity .2s;
+}
+
+.btn-nav-electricmotors-projects:hover {
+  background: var(--teal-700-solar);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-nav-electricmotors-projects[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* viewport + track */
+.projects-viewport-electricmotors-projects {
+  --gap-projects: 18px;
+  --cards-per-view: 4;
+  /* desktop default */
+  overflow: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  /* snap per card */
+  border-radius: 14px;
+}
+
+.projects-track-electricmotors-projects {
+  display: flex;
+  gap: var(--gap-projects);
+  padding: 2px;
+  /* subtle inset so focus rings show */
+}
+
+/* card size is based on viewport width for perfect paging */
+.project-card-electricmotors-projects {
+  flex: 0 0 calc((100% - (var(--cards-per-view) - 1) * var(--gap-projects)) / var(--cards-per-view));
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid rgba(21, 94, 117, .18);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft-solar);
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.project-card-electricmotors-projects:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal-700-solar);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .08);
+}
+
+.project-media-electricmotors-projects {
+  margin: 0;
+  aspect-ratio: 14/13;
+  overflow: hidden;
+}
+
+.project-media-electricmotors-projects img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-body-electricmotors-projects {
+  padding: 12px 14px 10px 14px;
+  position: relative;
+  border-top: 1px solid rgba(15, 118, 110, .12);
+}
+
+.project-title-electricmotors-projects {
+  margin: 0 0 6px;
+  font-size: clamp(15px, 1.9vw, 17px);
+  font-weight: 800;
+  color: var(--ink-solar);
+}
+
+.project-meta-electricmotors-projects {
+  margin: 0;
+  color: var(--muted-solar);
+  font-size: clamp(12.5px, 1.7vw, 13.5px);
+}
+
+/* thin bottom rule + arrow at far right like your mock */
+.project-body-electricmotors-projects::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(15, 118, 110, .16);
+  margin-top: 10px;
+}
+
+.project-arrow-electricmotors-projects {
+  position: absolute;
+  /* right: 12px; bottom: 8px;
+  width: 26px; height: 26px; */
+  /* border-radius: 8px; */
+  font-size: small;
+  display: inline-grid;
+  place-items: center;
+  color: var(--cyan-800-solar);
+  /* transition: transform .2s ease, background .2s ease, color .2s ease; */
+}
+
+.project-card-electricmotors-projects:hover .project-arrow-electricmotors-projects {
+  transform: translateX(2px);
+  color: var(--teal-700-solar);
+}
+
+/* Reveal directions for this section */
+.reveal-top-electricmotors-projects,
+.reveal-bottom-electricmotors-projects {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 1.0s cubic-bezier(.2, .65, .2, 1),
+    transform 1.0s cubic-bezier(.2, .65, .2, 1);
+}
+
+.reveal-top-electricmotors-projects {
+  transform: translateY(-26px);
+}
+
+.in-view-electricmotors.reveal-top-electricmotors-projects,
+.in-view-electricmotors.reveal-bottom-electricmotors-projects {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive cards per view */
+@media (max-width: 1200px) {
+  .projects-viewport-electricmotors-projects {
+    --cards-per-view: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-viewport-electricmotors-projects {
+    --cards-per-view: 2;
+  }
+
+  .header-projects-electricmotors-projects {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .section-hero-electricmotors {
+    padding-top: 5rem;
+
+  }
+}
+
+@media (max-width: 560px) {
+  .projects-viewport-electricmotors-projects {
+    --cards-per-view: 1;
+  }
+
+  .section-hero-electricmotors {
+    padding-top: 5rem;
+
+  }
+}
+
+/* Container for the entire section */
+.-gemini-mission-section {
+  /* font-family: Arial, sans-serif; */
+  max-width: 1100px;
+  margin: 0 auto;
+  /* padding: 20px; */
+}
+
+/* Tab buttons container */
+.-gemini-tabs-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  /* background-color: #f0f0f0; */
+  border-radius: 50px;
+  padding: 5px;
+  /* margin-bottom: 30px; */
+  width: fit-content;
+}
+
+/* Individual tab button styling */
+.-gemini-tab {
+  background-color: transparent;
+  border: none;
+  padding: 12px 24px;
+  margin: 0 4px;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Active (selected) tab state */
+.-gemini-tab.active {
+  background-color: #e0e0e0;
+  color: #000;
   font-weight: bold;
 }
 
-/* Responsive Layouts */
-@media (max-width: 992px) {
-  .pricing-grid {
+/* Main content wrapper */
+.-gemini-content-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Individual content blocks (hidden by default) */
+.-gemini-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Active content block (visible) */
+.-gemini-content.active {
+  display: flex;
+  flex-direction: column;
+  /* Default for smaller screens */
+  gap: 40px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Layout for wider screens */
+@media (min-width: 768px) {
+  .-gemini-content.active {
+    flex-direction: row;
+    /* Side-by-side on desktop */
+  }
+}
+
+/* Text and image containers */
+.-gemini-text-content,
+.-gemini-image-content {
+  flex: 1;
+}
+
+.-gemini-text-content h2 {
+  font-size: 48px;
+  color: #0d2847;
+  margin-bottom: 20px;
+}
+
+.-gemini-text-content p {
+  font-size: 8px;
+  line-height: 1.6;
+
+  color: #6a7a89;
+
+  /* text-align: justify; */
+  /* margin-bottom: 40px; */
+  margin: 0;
+  font: 400 15px/1.7 ui-sans-serif, system-ui;
+
+}
+
+.-gemini-image-content img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Individual content blocks (hidden by default) */
+.-gemini-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  align-items: center;
+  /* Vertically align items when side-by-side */
+}
+
+/* Active content block (visible) */
+.-gemini-content.active {
+  display: flex;
+  flex-direction: column;
+  /* Default for smaller screens */
+  gap: 40px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Layout for wider screens */
+@media (min-width: 768px) {
+  .-gemini-content.active {
+    flex-direction: row;
+    /* Side-by-side on desktop */
+  }
+}
+
+/* Text and image containers */
+.-gemini-text-content {
+  flex: 1;
+  /* Allow text content to take available space */
+}
+
+.-gemini-image-content {
+  flex: 1;
+  /* Allow image content to take available space */
+  display: flex;
+  /* Use flexbox to center the image */
+  justify-content: center;
+  /* Center horizontally */
+  align-items: center;
+  /* Center vertically */
+  padding: 20px;
+  /* Add some padding around the image if desired */
+}
+
+
+.-gemini-text-content h2 {
+  font-size: 48px;
+  color: #0d2847;
+  margin-bottom: 20px;
+}
+
+.-gemini-text-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.-gemini-image-content img {
+  /* --- MODIFIED SECTION --- */
+  width: 100%;
+  /* Keep it responsive within its constrained size */
+  /* Adjust this value to control the maximum image width */
+
+  height: 300px;
+  max-width: auto;
+  display: block;
+  border-radius: 8px;
+  /* ---------------------- */
+}
+
+/* */
+
+
+/* ---------- Light theme with orange accents ---------- */
+:root {
+  --lv-ink: #0b1220;
+  --lv-muted: #5a6a7d;
+  --lv-bg: #ffffff;
+  /* white page background */
+  --lv-card-bg: #ffffff;
+  /* white card */
+  --lv-border: #e7edf5;
+  --lv-shadow: 0 14px 36px rgba(10, 20, 36, .10);
+  --lv-shadow-soft: 0 10px 24px rgba(10, 20, 36, .06);
+  --teal-700-solar: #0f766e;
+  --cyan-800-solar: #155e75;
+  --lv-orange: #155e75;
+  /* 500 */
+  --lv-orange-600: #0f766e;
+  /* hover */
+  --lv-orange-400: #155e75;
+  /* gradient helper */
+  --lv-radius: 18px;
+}
+
+/* ---------- Section ---------- */
+.electricmotors-project {
+  background: var(--lv-bg);
+  color: var(--lv-ink);
+  padding: clamp(40px, 1vw, 20px) 16px;
+}
+
+.electricmotors-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.electricmotors-header {
+  margin-bottom: 26px;
+  justify-content: center;
+
+  align-items: center;
+}
+
+.electricmotors-kicker {
+  display: inline-block;
+  font: 600 12px/1.1 system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #06607b;
+  background: #155f7537;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+.electricmotors-header h2 {
+  margin: 12px 0 0;
+  font: 700 clamp(22px, 3.5vw, 34px)/1.25 system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ---------- Grid ---------- */
+.electricmotors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 520px));
+  /* 2 columns */
+  gap: 24px;
+  justify-content: center;
+  /* ✅ centers the whole 2-column block */
+  align-items: start;
+}
+
+@media (max-width:1024px) {
+  .electricmotors-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 768px) {
-  .pricing-grid {
+@media (max-width:640px) {
+  .electricmotors-grid {
     grid-template-columns: 1fr;
   }
-
-  .pricing-title {
-    font-size: 2rem;
-  }
-
-  .pricing-subtitle {
-    font-size: 0.95rem;
-  }
-
-  .pricing-card {
-    padding: 1.5rem;
-  }
 }
 
-/* Asset section */
-.asset-hero-wrap {
-  background-color: #f5f5f5;
-  padding: 4rem 1.5rem;
-}
-
-.asset-hero-flex {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  gap: 3rem;
-}
-
-.asset-hero-img img {
-  width: 100%;
-  max-width: 500px;
-  border-radius: 14px;
-  object-fit: cover;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-}
-
-.asset-hero-textbox {
-  flex: 1;
-  min-width: 280px;
-  max-width: 600px;
-}
-
-.asset-hero-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #666;
-  margin-bottom: 0.8rem;
-}
-
-.asset-hero-title {
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #111;
-  margin-bottom: 1rem;
-}
-
-.asset-hero-subtitle {
-  font-size: 1rem;
-  color: #333;
-  margin-bottom: 0.75rem;
-}
-
-.asset-hero-description {
-  font-size: 0.95rem;
-  color: #777;
-  margin-bottom: 1.5rem;
-}
-
-.asset-hero-cta {
-  display: inline-block;
-  padding: 0.9rem 2rem;
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 100px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
-  text-decoration: none;
-  font-weight: 600;
-  color: #111;
-  transition: all 0.25s ease-in-out;
-}
-
-.asset-hero-cta:hover {
-  background-color: #efefef;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .asset-hero-flex {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .asset-hero-title {
-    font-size: 2rem;
-  }
-
-  .asset-hero-img img {
-    max-width: 100%;
-  }
-}
-
-/* ✅ Responsive Fix */
-@media (max-width: 768px) {
-  .asset-hero-flex {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .asset-hero-textbox {
-    margin-left: 0;
-  }
-
-  .asset-hero-title {
-    font-size: 2rem;
-  }
-
-  .asset-hero-img {
-    max-width: 100%;
-  }
-}
-/* testimonial section */
-.testimonial-section {
-  background-color: #fff;
-  padding: 4rem 1.5rem;
-}
-
-.testimonial-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.testimonial-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.testimonial-header h2 {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.testimonial-header p {
-  font-size: 1rem;
-  color: #555;
-}
-
-.testimonial-grid {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.testimonial-card {
-  background-color: #fafafa;
-  border: 1px solid #eee;
-  border-radius: 10px;
-  padding: 2rem;
-  flex: 1 1 450px;
-  max-width: 500px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.testimonial-quote {
-  font-size: 1rem;
-  color: #333;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
-
-.testimonial-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.testimonial-user {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.testimonial-avatar {
-  width: 100px;
-  height: 50px;
-  object-fit: cover;
-}
-
-.testimonial-logo {
-  height: 28px;
-  width: auto;
-}
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .testimonial-grid {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .testimonial-card {
-    width: 100%;
-  }
-
-  .testimonial-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-}
-
-/* event Section */
-
-.event-section {
-  background-color: #000;
-  padding: 60px 20px;
-  color: #fff;
-}
-
-.event-wrapper {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.event-title {
-  font-size: 28px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.event-subtitle {
-  font-size: 14px;
-  margin-bottom: 30px;
-  color: #ccc;
-}
-
-.event-tabs {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.event-tab {
-  background-color: #222;
-  color: #fff;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.event-tab.active {
-  background-color: #fff;
-  color: #000;
-}
-
-.event-card {
-  display: flex;
-  background-color: #111;
-  border-radius: 8px;
+/* ---------- Card ---------- */
+.electricmotors-card {
+  background: var(--lv-card-bg);
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius);
   overflow: hidden;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
+  box-shadow: var(--lv-shadow-soft);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  opacity: 1;
 }
 
-.event-img {
-  flex: 1 1 300px;
-  background-size: cover;
-  background-position: center;
-  height: 250px;
-  min-width: 250px;
+.electricmotors-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lv-shadow);
+  border-color: #98e7ff;
 }
 
-.event-content {
-  flex: 2 1 500px;
-  padding: 20px;
+.electricmotors-media {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
 }
 
-.event-time {
-  color: #aaa;
-  font-size: 13px;
+.electricmotors-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  transition: transform .5s ease;
 }
 
-.event-topic {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 10px 0;
+.electricmotors-card:hover .electricmotors-media img {
+  transform: scale(1.06);
 }
 
-.event-speaker, .event-details {
+.electricmotors-year {
+  position: absolute;
+  inset: 14px auto auto 14px;
+  background: linear-gradient(135deg, var(--lv-orange), var(--lv-orange-400));
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+
+.electricmotors-body {
+  padding: 18px 18px 20px;
+  color: var(--lv-ink);
+}
+
+.electricmotors-body h3 {
+  margin: 2px 0 8px;
+  font: 700 18px/1.35 system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.electricmotors-client {
+  color: var(--lv-muted);
+  margin: 0 0 10px;
   font-size: 14px;
-  margin-bottom: 10px;
-  color: #ccc;
 }
 
-.event-button {
-  background-color: #fff;
-  color: #000;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 3px;
-  font-weight: bold;
+.electricmotors-points {
+  margin: 0;
+  padding: 0 0 0 18px;
+  color: #253048;
+}
+
+.electricmotors-points li {
+  margin: 6px 0;
+}
+
+/* ---------- More button ---------- */
+.electricmotors-more-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0 6px;
+}
+
+.electricmotors-more {
+  border: 0;
   cursor: pointer;
+  color: #023e50;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #cce9f2, #69d3f3);
+  box-shadow: 0 10px 24px #90e4fe68;
+  ;
+  transition: transform .25s ease, box-shadow .25s ease, filter .2s ease;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .event-card {
-    flex-direction: column;
+.electricmotors-more:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px #149cc69d;
+  background: linear-gradient(135deg, #42d3ff, #25ccff);
+}
+
+.electricmotors-more:active {
+  transform: translateY(0);
+}
+
+/* ---------- Reveal animations ---------- */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform .7s cubic-bezier(.2, .6, .2, 1), opacity .7s;
+}
+
+/* hide later cards until 'More Projects' is clicked */
+.is-hidden {
+  display: none;
+}
+
+/* =======================================================================
+   Portrait images for project cards (vertical rectangle)
+   -----------------------------------------------------------------------
+   Recommended export sizes (3:4 aspect ratio):
+     • Standard: 900 × 1200 px
+     • Hi-res/retina: 1200 × 1600 px (or 1500 × 2000 px)
+   Alternative (2:3 aspect ratio) if you prefer taller images:
+     • Standard: 1000 × 1500 px
+     • Hi-res:   1400 × 2100 px
+   Drop this block AFTER the previous project CSS to override 16:9.
+   ======================================================================= */
+
+/* Default portrait: 3:4 */
+.electricmotors-project .electricmotors-media {
+  aspect-ratio: 10/11;
+  /* vertical rectangle */
+  max-height: 360px;
+  /* keeps cards consistent on large screens */
+  overflow: hidden;
+}
+
+.electricmotors-project .electricmotors-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* fills the frame without distortion */
+  object-position: center;
+  /* center crop for portraits */
+  display: block;
+  transform: none;
+  /* neutralize any previous scale if applied */
+}
+
+/* Slightly taller cap on very wide screens */
+@media (min-width: 1200px) {
+  .electricmotors-project .electricmotors-media {
+    max-height: 640px;
   }
-  .event-img {
-    height: 200px;
-  }
 }
 
-
-/* FAQ */
-.faq-section {
-  padding: 60px 20px;
-  background-color: #fff;
-  text-align: center;
+/* Optional: add class "is-23" on a card to use a 2:3 portrait */
+.electricmotors-project .electricmotors-card.is-23 .electricmotors-media {
+  aspect-ratio: 2 / 3;
 }
 
-.faq-header {
-  max-width: 900px;
-  margin: 0 auto 40px;
+/* Keep the year pill positioned nicely on taller images */
+.electricmotors-project .electricmotors-year {
+  inset: 12px auto auto 12px;
 }
 
-.faq-subtitle {
-  font-size: 13px;
-  text-transform: uppercase;
-  color: #888;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-}
-
-.faq-title {
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 10px;
-  color: #111;
-}
-
-.faq-desc {
-  color: #555;
-  font-size: 16px;
-}
-
-.faq-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
+/* Container for the entire section */
+.-gemini-mission-section {
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.faq-card {
-  background-color: #fff;
-  border-left: 1px solid #ccc;
-  padding: 20px;
-  text-align: left;
+/* Tab buttons container */
+.-gemini-tabs-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-radius: 50px;
+  padding: 5px;
+  width: fit-content;
+}
+
+/* Individual tab button styling */
+.-gemini-tab {
+  background-color: transparent;
+  border: none;
+  padding: 12px 24px;
+  margin: 0 4px;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
   transition: all 0.3s ease;
 }
 
-.faq-card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  transform: translateY(-3px);
-}
-
-.faq-card h4 {
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 10px;
+/* Active (selected) tab state */
+.-gemini-tab.active {
+  background-color: #e0e0e0;
   color: #000;
+  font-weight: 600;
 }
 
-.faq-card p {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
+/* Main content wrapper */
+.-gemini-content-wrapper {
+  overflow: hidden;
+  position: relative;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .faq-title {
-    font-size: 26px;
-  }
-
-  .faq-desc {
-    font-size: 15px;
-  }
+/* Content blocks (default hidden) */
+.-gemini-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  align-items: center;
 }
 
-@media (max-width: 480px) {
-  .faq-title {
-    font-size: 22px;
-  }
-
-  .faq-card {
-    padding: 15px;
-  }
-
-  .faq-card h4 {
-    font-size: 16px;
-  }
-
-  .faq-card p {
-    font-size: 13px;
-  }
-}
-/* last section */
-.contact-expert-section {
-  padding: 60px 20px;
-  /* background-color: #f8f8f8; */
-  text-align: center;
-}
-
-.expert-header h2 {
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 40px;
-  color: #111;
-}
-
-.expert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.expert-card {
-  /* background: #fff; */
-  border-radius: 12px;
-  padding: 20px;
-  text-align: left;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+/* Active content block (visible) */
+.-gemini-content.active {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 40px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .-gemini-content.active {
+    flex-direction: row;
+  }
+}
+
+/* Text + image columns */
+.-gemini-text-content,
+.-gemini-image-content {
+  flex: 1;
+}
+
+/* Headings in this section – keep same style as about section title style */
+.-gemini-text-content h2 {
+  font-size: 48px;
+  color: #0d2847;
+  margin-bottom: 20px;
+}
+
+/* UPDATED: paragraph style to match "about us" paragraph */
+.-gemini-text-content p {
+  font: 400 15px/1.7 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6a7a89;
+  margin: 0;
+}
+
+/* Image block */
+.-gemini-image-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.-gemini-image-content img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Container for the entire section */
+.-gemini-mission-section {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Tab buttons container */
+.-gemini-tabs-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-radius: 50px;
+  padding: 5px;
+  width: fit-content;
+}
+
+/* Individual tab button styling */
+.-gemini-tab {
+  background-color: transparent;
+  border: none;
+  padding: 12px 24px;
+  margin: 0 4px;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
   transition: all 0.3s ease;
 }
 
-.expert-card img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  object-fit: cover;
-}
-
-.expert-card h4 {
-  font-size: 18px;
-  margin: 10px 0 8px;
+/* Active (selected) tab state */
+.-gemini-tab.active {
+  background-color: #e0e0e0;
   color: #000;
+  font-weight: 600;
 }
 
-.expert-card p {
-  font-size: 14px;
-  color: #444;
-  margin-bottom: 15px;
+/* Main content wrapper */
+.-gemini-content-wrapper {
+  overflow: hidden;
+  position: relative;
 }
 
-.expert-card button {
-  padding: 8px 18px;
-  border: 1px solid #ccc;
+/* Content blocks (default hidden) */
+.-gemini-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  align-items: center;
+}
+
+/* Active content block (visible) */
+.-gemini-content.active {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .-gemini-content.active {
+    flex-direction: row;
+  }
+}
+
+/* Text + image columns */
+.-gemini-text-content,
+.-gemini-image-content {
+  flex: 1;
+}
+
+/* Headings in this section – keep same style as about section title style */
+.-gemini-text-content h2 {
+  font-size: 48px;
+  color: #0d2847;
+  margin-bottom: 20px;
+}
+
+/* UPDATED: paragraph style to match "about us" paragraph */
+.-gemini-text-content p {
+  font: 400 15px/1.7 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6a7a89;
+  margin: 0;
+}
+
+/* Image block */
+.-gemini-image-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.-gemini-image-content img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
   border-radius: 8px;
-  /* background-color: #fff; */
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.3s ease;
 }
 
-.expert-card button:hover {
-  background-color: #f0f0f0;
+/* fix gap between hero + “Premier Bearings…” section on small screens */
+@media (max-width: 960px) {
+  .section-hero-electricmotors {
+    /* give the hero a bit more bottom space so the next section
+       doesn’t ride up under it */
+    padding-bottom: 2.5rem;
+  }
+
+  .section-about-electricmotors-about- {
+    /* push the second section down a bit */
+    margin-top: 2.5rem;
+  }
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-  .expert-header h2 {
-    font-size: 26px;
+/* on very small phones give a bit more */
+@media (max-width: 560px) {
+  .section-hero-electricmotors {
+    padding-bottom: 3rem;
   }
 
-  .expert-card h4 {
-    font-size: 17px;
+  .section-about-electricmotors-about- {
+    margin-top: 3rem;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1400px) {
+  .section-about-electricmotors-about- {
+    margin-top: 78px;
+  }
+}
+
+/* desktop / laptop: clear the hero image that is dipped down */
+@media (min-width: 961px) {
+  .section-about-electricmotors-about- {
+    /* match or exceed the --overlap-solar value (64px in your CSS) */
+    margin-top: 72px;
+    /* adjust to taste: 64–80 works */
+  }
+}
+
+
+.svc-detail-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  /* image | text */
+  gap: 20px;
+  /* small gap between image and text */
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  /* remove all outer padding */
+  background: transparent;
+}
+
+/* IMAGE CONTAINER */
+.svc-detail-figure {
+  margin: 0;
+  padding: 0;
+  /* remove internal padding */
+  border: none;
+  background: transparent;
+  /* no background box */
+  border-radius: 0;
+  /* sharp edges */
+  overflow: hidden;
+}
+
+/* IMAGE */
+.svc-detail-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* show full switchboard */
+  object-position: center;
+  border-radius: 0;
+}
+
+/* TEXT */
+.svc-detail-copy {
+  margin: 0;
+  padding: 0;
+}
+
+.svc-detail-copy h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 800;
+  color: var(--ink-lv, #111827);
+}
+
+.svc-detail-copy p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted-lv, #374151);
+}
+
+.svc-detail-copy h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-lv, #111827);
+}
+
+.svc-detail-copy ul {
+  margin: 8px 0 12px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-lv, #111827);
+}
+
+/* MOBILE STACK */
+@media (max-width: 900px) {
+  .svc-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .expert-card p {
-    font-size: 13px;
+  .svc-detail-img {
+    max-height: 360px;
+  }
+}
+
+
+
+/* =========================================
+   HERO IMAGE: keep width/position, reduce height only (desktop)
+   ========================================= */
+@media (min-width: 1025px) {
+
+  /* keep alignment same (no moving left/right) */
+  .grid-hero-electricmotors {
+    align-items: start !important;
   }
 
-  .expert-card {
-    padding: 16px;
+  .hero-right-electricmotors {
+    align-self: start !important;
+  }
+
+  /* ✅ ONLY change height behaviour */
+  .hero-img-electricmotors {
+    /* do NOT touch width here (your current width stays) */
+    aspect-ratio: 10 / 11 !important;
+    /* shorter than 4/5 -> reduces height */
+    max-height: 470px !important;
+    /* final limiter (tweak 450–520 if needed) */
+    height: auto !important;
+    object-fit: cover;
   }
 }
