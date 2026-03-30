@@ -11,6 +11,9 @@ from django.views.decorators.http import require_POST
 from django.core import signing
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.contrib.staticfiles import finders
+import requests
+from django.conf import settings
+
 
 from threading import Thread
 from pathlib import Path
@@ -73,6 +76,11 @@ def _send_contact_email_async(subject: str, text_body: str, html_body: str | Non
 def request_demo_view(request):
     if request.method != "POST":
         return redirect("/")
+
+    # CAPTCHA check
+    if not verify_recaptcha(request):
+        messages.error(request, "Please complete the CAPTCHA.")
+        return redirect(request.META.get("HTTP_REFERER", "/"))
 
     # detect ajax/fetch
 
@@ -157,24 +165,38 @@ def request_demo_view(request):
     return redirect(thanks_url)
 
 def home(request):
-    return render(request, "index.html")
+    return render(request, "index.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
+
 
 
 def request_demo(request):
-    return render(request, "request_demo_modal.html")
+    return render(request, "request_demo_modal.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 
 
 
 
-def contact(request):     return render(request, "contact.html")
+def contact(request):     
+    return render(request, "contact.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 
-def about(request):       return render(request, "about.html")
+def about(request):       
+    return render(request, "about.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 
 
 def sitemap(request):
     with staticfiles_storage.open('sitemap.xml') as sitemap_file:
         return HttpResponse(sitemap_file, content_type='application/xml')
-def contact(request):     return render(request, "neplan-contact.html")
+def contact(request):     
+    return render(request, "neplan-contact.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 def contact_section(request):
     form = ContactForm(request.POST or None)
 
@@ -263,6 +285,12 @@ def contact_block_submit(request):
     """
     if request.method != "POST":
         return redirect(request.META.get("HTTP_REFERER", "/"))
+    
+    # CAPTCHA check
+    if not verify_recaptcha(request):
+        messages.error(request, "Please complete the CAPTCHA.")
+        return redirect(request.META.get("HTTP_REFERER", "/"))
+
 
     name    = (request.POST.get("name")    or "").strip()
     email   = (request.POST.get("email")   or "").strip()
@@ -297,7 +325,7 @@ def contact_block_submit(request):
     # --- Email notification ---
     subject = f"[Website] Consulting request: {name} – {service or 'General'}"
     text_body = "\n".join([
-        "A new consulting request was submitted:",
+        "A new request was submitted from Electrical Motors & Bearings:",
         f"Name: {name}",
         f"Email: {email}",
         f"Phone: {e164_phone or phone} ({dial_code})",
@@ -313,7 +341,7 @@ def contact_block_submit(request):
     # Reuse your async sender
     _send_contact_email_async(subject, text_body, None)
 
-    messages.success(request, "Thanks! Your request was submitted successfully.")
+    # messages.success(request, "Thanks! Your request was submitted successfully.")
     return redirect(reverse("cmmsApp:contact_thanks"))
 
 
@@ -334,3 +362,23 @@ def contact_thanks(request):
 
 
 
+def verify_recaptcha(request):
+    captcha_response = (request.POST.get("g-recaptcha-response") or "").strip()
+    if not captcha_response:
+        print("reCAPTCHA failed: no captcha response")
+        return False
+    data = {
+        "secret": settings.RECAPTCHA_SECRET_KEY,
+        "response": captcha_response,
+    }
+    try:
+        response = requests.post(
+            "https://www.google.com/recaptcha/api/siteverify",
+            data=data,
+            timeout=10
+        )
+        result = response.json()
+        return result.get("success", False)
+    except requests.RequestException as e:
+        print("reCAPTCHA request error:", str(e))
+        return False
