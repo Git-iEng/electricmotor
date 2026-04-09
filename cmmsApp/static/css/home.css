@@ -2879,3 +2879,37 @@ body.modal-open {
     object-fit: cover;
   }
 }
+.electricmotors-body p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.electricmotors-body h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.electricmotors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.electricmotors-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.electricmotors-media img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.electricmotors-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
