@@ -2161,6 +2161,7 @@ body.modal-open {
 .-gemini-text-content,
 .-gemini-image-content {
   flex: 1;
+  padding-left:10px;
 }
 
 .-gemini-text-content h2 {
@@ -2291,25 +2292,23 @@ body.modal-open {
 .electricmotors-project {
   background: var(--lv-bg);
   color: var(--lv-ink);
-  padding: clamp(40px, 1vw, 20px) 16px;
+  padding: 40px 16px;
 }
 
 .electricmotors-container {
   max-width: 1180px;
   margin: 0 auto;
+  width: 100%;
 }
 
 .electricmotors-header {
   margin-bottom: 26px;
-  justify-content: center;
-
-  align-items: center;
 }
 
 .electricmotors-kicker {
   display: inline-block;
   font: 600 12px/1.1 system-ui, Segoe UI, Roboto, Arial, sans-serif;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #06607b;
   background: #155f7537;
@@ -2321,6 +2320,110 @@ body.modal-open {
   margin: 12px 0 0;
   font: 700 clamp(22px, 3.5vw, 34px)/1.25 system-ui, Segoe UI, Roboto, Arial, sans-serif;
 }
+
+/* ---------- Grid ---------- */
+.electricmotors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.electricmotors-grid > * {
+  min-width: 0;
+}
+
+/* ---------- Card ---------- */
+.electricmotors-card {
+  background: var(--lv-card-bg);
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius);
+  overflow: hidden;
+  box-shadow: var(--lv-shadow-soft);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  opacity: 1;
+  width: 100%;
+}
+
+.electricmotors-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lv-shadow);
+  border-color: #98e7ff;
+}
+
+.electricmotors-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.electricmotors-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  transition: transform 0.5s ease;
+}
+
+.electricmotors-card:hover .electricmotors-media img {
+  transform: scale(1.06);
+}
+
+.electricmotors-year {
+  position: absolute;
+  inset: 14px auto auto 14px;
+  background: linear-gradient(135deg, var(--lv-orange), var(--lv-orange-400));
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.electricmotors-body {
+  padding: 18px 18px 20px;
+  color: var(--lv-ink);
+}
+
+.electricmotors-body h3 {
+  margin: 2px 0 8px;
+  font: 700 18px/1.35 system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  word-break: break-word;
+}
+
+.electricmotors-body p {
+  margin: 0 0 8px;
+  word-break: break-word;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .electricmotors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .electricmotors-project {
+    padding: 32px 14px;
+  }
+
+  .electricmotors-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .electricmotors-card {
+    max-width: 100%;
+  }
+
+  .electricmotors-body {
+    padding: 16px;
+  }
 
 /* ---------- Grid ---------- */
 .electricmotors-grid {
@@ -2912,4 +3015,52 @@ body.modal-open {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+/* ===== MOBILE FIX: contact form overflowing right side ===== */
+@media (max-width: 640px) {
+  .container-lv-electrical-get-in-touch {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+ 
+  .card-lv-electrical-get-in-touch {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    transform: none;
+    margin-left: 0;
+    margin-right: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+ 
+  .content-lv-electrical-get-in-touch,
+  .media-lv-electrical-get-in-touch {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+ 
+  .content-lv-electrical-get-in-touch {
+    padding: 16px 14px;
+  }
+ 
+  .content-lv-electrical-get-in-touch input,
+  .content-lv-electrical-get-in-touch select,
+  .content-lv-electrical-get-in-touch textarea,
+  .content-lv-electrical-get-in-touch .form-control,
+  .content-lv-electrical-get-in-touch .wpcf7-form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+ 
+  .content-lv-electrical-get-in-touch iframe,
+  .content-lv-electrical-get-in-touch .g-recaptcha,
+  .content-lv-electrical-get-in-touch .grecaptcha-badge {
+    max-width: 100%;
+  }
 }
